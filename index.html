@@ -1,0 +1,167 @@
+DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Welcome To Web Development</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f4f4f9;
+    }
+    header {
+      background: #333;
+      color: white;
+      padding: 20px 0;
+      text-align: center;
+    }
+    nav {
+      background: #444;
+      display: flex;
+      justify-content: center;
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      padding: 15px 20px;
+      display: block;
+      transition: background 0.3s;
+    }
+    nav a:hover {
+      background: #666;
+    }
+    section {
+      max-width: 900px;
+      margin: 30px auto;
+      padding: 20px;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    footer {
+      background: #333;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      position: fixed;
+      width: 100%;
+      bottom: 0;
+    }
+    button {
+      background: #008cba;
+      border: none;
+      padding: 10px 20px;
+      color: white;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+    button:hover {
+      background: #005f5f;
+    }
+    img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 8px;
+      margin-top: 15px;
+    }
+    figcaption {
+      font-style: italic;
+      text-align: center;
+      margin-top: 5px;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Welcome To Web Development</h1>
+</header>
+
+<nav>
+  <a href="#" onclick="showSection('home')">Home</a>
+  <a href="#" onclick="showSection('about')">About</a>
+  <a href="#" onclick="showSection('services')">Services</a>
+  <a href="#" onclick="showSection('gallery')">Gallery</a>
+  <a href="#" onclick="showSection('contact')">Contact</a>
+</nav>
+
+<section id="home" class="content-section">
+  <h2>Home</h2>
+  <p>This is the home page of the website. Enjoy browsing!</p>
+  <figure>
+    <img src="images 4.jpeg" alt="Welcome" />
+    <figcaption>Welcome to our amazing site!</figcaption>
+  </figure>
+</section>
+
+<section id="about" class="content-section" style="display:none;">
+  <h2>About Us</h2>
+  <p>Learn more about our story and team here.</p>
+  <figure>
+    <img src="images 5.jpeg" alt="About Our Team" />
+    <figcaption>Our dedicated team at work.</figcaption>
+  </figure>
+</section>
+
+<section id="services" class="content-section" style="display:none;">
+  <h2>Services</h2>
+  <p>Here are some awesome services we offer.</p>
+  <figure>
+    <img src="images 6.jpeg" alt="Our Services" />
+    <figcaption>Quality service is our priority.</figcaption>
+  </figure>
+  <button onclick="alert('Thanks for your interest!')">Contact us for services</button>
+</section>
+
+<section id="gallery" class="content-section" style="display:none;">
+  <h2>Gallery</h2>
+  <p>Check out some Website:</p>
+  <div style="display:flex; gap:15px; flex-wrap: wrap;">
+    <figure style="flex:1 1 30%;">
+      <img src="image 1.jpeg" alt="Photo 1" />
+      <figcaption>Photo 1 caption</figcaption>
+    </figure>
+    <figure style="flex:1 1 30%;">
+      <img src="images 2.jpeg" alt="Photo 2" />
+      <figcaption>Photo 2 caption</figcaption>
+    </figure>
+    <figure style="flex:1 1 30%;">
+      <img src="images 3.jpeg" alt="Photo 3" />
+      <figcaption>Photo 3 caption</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="contact" class="content-section" style="display:none;">
+  <h2>Contact</h2>
+  <form onsubmit="submitForm(event)">
+    <label for="name">Name:</label><br/>
+    <input type="text" id="name" name="name" required/><br/><br/>
+    <label for="email">Email:</label><br/>
+    <input type="email" id="email" name="email" required/><br/><br/>
+    <label for="message">Message:</label><br/>
+    <textarea id="message" name="message" required></textarea><br/><br/>
+    <button type="submit">Send</button>
+  </form>
+</section>
+
+
+<script>
+  function showSection(sectionId) {
+    const sections = document.querySelectorAll('.content-section');
+    sections.forEach(section => {
+      section.style.display = section.id === sectionId ? 'block' : 'none';
+    });
+  }
+
+  function submitForm(event) {
+    event.preventDefault();
+    alert('Thank you for contacting us, ' + document.getElementById('name').value + '!');
+    event.target.reset();
+  }
+</script>
+
+</body>
+</html>
